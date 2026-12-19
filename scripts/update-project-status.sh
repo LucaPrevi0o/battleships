@@ -116,6 +116,10 @@ if [[ $validate_only == 0 ]]; then
         fail "Event item URL does not contain a valid issue or pull request number."
 fi
 
+if [[ $validate_only == 1 ]]; then
+    gh auth status --hostname github.com
+fi
+
 if ! project_json=$(gh project view "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" --format json); then
     fail "Unable to read Project $PROJECT_NUMBER for $PROJECT_OWNER."
 fi

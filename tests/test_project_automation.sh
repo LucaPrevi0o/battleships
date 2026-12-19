@@ -13,6 +13,9 @@ set -euo pipefail
 
 printf '%s\n' "$*" >>"$GH_TEST_CALLS"
 case "$1 $2" in
+    "auth status")
+        printf 'Logged in to github.com.\n'
+        ;;
     "project view")
         printf '{"id":"PROJECT_ID"}\n'
         ;;
