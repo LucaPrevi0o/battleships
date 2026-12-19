@@ -26,9 +26,9 @@ case "$1 $2" in
     "project item-list")
         if [[ -f $GH_TEST_ITEM_FILE ]]; then
             item_url=$(<"$GH_TEST_ITEM_FILE")
-            printf '[{"id":"ITEM_ID","content":{"url":"%s"}}]\n' "$item_url"
+            printf '{"items":[{"id":"ITEM_ID","content":{"url":"%s"}}]}\n' "$item_url"
         else
-            printf '[]\n'
+            printf '{"items":[]}\n'
         fi
         ;;
     "project item-add")
