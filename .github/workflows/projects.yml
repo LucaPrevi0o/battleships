@@ -1,6 +1,9 @@
 name: Projects
 
 on:
+  push:
+    branches:
+      - chore/automation-projects
   issues:
     types:
       - opened

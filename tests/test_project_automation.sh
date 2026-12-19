@@ -123,5 +123,6 @@ GITHUB_EVENT_NAME=issues "$script" >/dev/null
 [[ ! -s $GH_TEST_CALLS ]]
 
 GITHUB_EVENT_NAME=workflow_dispatch "$script" >/dev/null
+GITHUB_EVENT_NAME=push "$script" >/dev/null
 
 printf 'Project automation tests passed.\n'

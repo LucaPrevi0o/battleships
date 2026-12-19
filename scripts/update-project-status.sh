@@ -32,6 +32,9 @@ item_url=
 validate_only=0
 
 case "$event_name" in
+    push)
+        validate_only=1
+        ;;
     workflow_dispatch)
         validate_only=1
         ;;
