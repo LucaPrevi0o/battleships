@@ -1,0 +1,18 @@
+PROJECT_NAME = Battleships
+PROJECT_BRIEF = C11 Battleships over TCP
+OUTPUT_DIRECTORY = build/docs
+INPUT = README.md CHANGELOG.md AGENTS.md \
+        include/app.h include/game.h include/game_protocol.h \
+        include/network.h include/network_protocol.h include/session.h \
+        include/ui.h
+INPUT_ENCODING = UTF-8
+USE_MDFILE_AS_MAINPAGE = README.md
+MARKDOWN_SUPPORT = YES
+EXTRACT_ALL = YES
+WARN_IF_UNDOCUMENTED = NO
+WARN_AS_ERROR = YES
+GENERATE_HTML = YES
+HTML_OUTPUT = html
+GENERATE_TREEVIEW = YES
+GENERATE_LATEX = NO
+QUIET = YES
