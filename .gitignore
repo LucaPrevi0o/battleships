@@ -1,6 +1,8 @@
 /battleships
 /game_tests
 /ui_tests
+/network_protocol_tests
+/network_tests
 *.o
 *.d
 /core

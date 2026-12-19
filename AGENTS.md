@@ -68,13 +68,13 @@ on their own terminal. The existing `table.sh` is the terminal board renderer.
 - [x] Review and complete the development plan.
 - [x] Game model and unit tests.
 - [x] Terminal UI child.
-- [ ] Socket child.
+- [x] Socket child.
 - [ ] Authoritative game flow.
 - [ ] End-to-end validation.
 
 ## Versioning
 
-- The local Git repository keeps track of every update. The initial commit is placed at end of implementation step 2. No `.gitignore` is currently present.
-- Every further implememtation step should be performed in a separate branch and squash-merged on the `master` branch when fully implemented and tested.
+- The local Git repository keeps track of every update. The initial implementation commit was created at the end of step 2. `.gitignore` excludes generated test binaries and build artifacts.
+- Every further implementation step should be performed in a separate branch and squash-merged on the `master` branch when fully implemented and tested.
 - Every branch should contain multiple commits to split the progress on every phase. If this file needs to be updated, it should be reported in the commit description.
 - A changelog Markdown file and README should be created before proceeding to next step and maintained at every step of development.

@@ -2,13 +2,13 @@
 
 A two-player Battleships game in C over TCP is planned. The project currently
 contains the board printer, a tested game-rules model, and a terminal UI child
-component. Networking and the parent-process integration needed for a playable
-application are not implemented yet.
+and socket child component. Parent-process integration needed for a playable
+application is not implemented yet.
 
 ## Requirements
 
 - Bash for `table.sh`
-- A C11 compiler and `make` for the game model tests
+- A POSIX system, C11 compiler, and `make`
 
 ## Build and test
 
@@ -16,8 +16,9 @@ application are not implemented yet.
 make test
 ```
 
-The test target builds with strict compiler warnings and runs the game-model
-and UI-input tests. Remove the generated test executables with:
+The test target builds with strict compiler warnings and runs the game-model,
+UI-input, protocol, and local TCP transport tests. Remove the generated test
+executables with:
 
 ```sh
 make clean
@@ -28,6 +29,14 @@ make clean
 - `include/` contains public C headers.
 - `include/src/` contains C implementations.
 - `tests/` contains unit tests.
+
+## Socket child
+
+The reusable socket child API is declared in `include/network.h`. The host
+accepts one TCP peer; the join role connects to it. Parent/child communication
+uses typed pipe messages, and TCP messages are bounded, printable ASCII lines
+with the `BS1 ` protocol prefix. The game-specific protocol and application
+event loop will be added in a later phase.
 
 ## Preview the board printer
 

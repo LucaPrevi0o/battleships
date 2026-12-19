@@ -16,6 +16,9 @@ new work is tracked under **Unreleased**.
   privacy-safe player/opponent cell views.
 - Terminal UI child component for raw key input, cursor navigation, ship
   rotation, placement/fire actions, and `table.sh` rendering.
-- `make test` target with model and UI-input unit tests.
+- Host/join TCP socket child with bounded, versioned line framing and typed
+  parent-child IPC events.
+- `make test` target with model, UI-input, protocol, and loopback transport
+  tests.
 - Development plan covering game rules, child-process architecture, TCP
   networking, implementation phases, and validation.
