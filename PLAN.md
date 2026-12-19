@@ -1,0 +1,97 @@
+# Repository automation plan
+
+## Goal
+
+Add repository workflows and contribution setup without changing game behavior.
+Keep automation understandable, least-privileged, and usable from the existing
+`make` targets and GitHub CLI (`gh`).
+
+## Scope and decisions
+
+- Treat the current `master` state as the stable v1.0 baseline. Before merging
+  automation changes, verify that the `v1.0` tag does not already exist and
+  create the v1.0 release from that baseline using `CHANGELOG.md` as its notes.
+- Do not automate later versioning or releases in this phase.
+- Generate API documentation from the C headers with Doxygen, alongside the
+  existing Markdown project documentation.
+- Prefer publishing to this repository's GitHub Pages site. Confirm whether
+  Pages should instead target a separate documentation repository before
+  configuring deployment; cross-repository publishing would require a
+  separately configured credential.
+- Projects automation depends on the destination board and its status-field
+  values. Confirm those before enabling event-driven updates. Never store
+  project IDs, tokens, or other credentials in tracked files.
+
+## Implementation steps
+
+1. **Contribution templates and labels**
+   - Add GitHub issue forms for bug reports and feature requests, with an issue
+     template chooser and blank-issue option.
+   - Add a pull-request template covering purpose, related issue, test results,
+     documentation, and review notes.
+   - Define a small consistent label set for issue type, priority, and status.
+     Provide an idempotent `gh`-based way to create or update these labels.
+
+2. **Continuous integration**
+   - Add a GitHub Actions workflow for pull requests targeting `master` and
+     pushes to branches, including pushes to `master` after a merge.
+   - Run the existing strict build and full test suite with
+     `make clean all test`; report failures directly in the workflow.
+   - Use read-only repository permissions and avoid requiring secrets for CI.
+
+3. **Generated documentation and Pages**
+   - Add a Doxygen configuration for the public C API and a documented local
+     command for generating the site.
+   - Build the Markdown and generated API documentation in a workflow.
+   - Publish the generated site on changes to `master` and allow manual
+     deployment. Use GitHub Pages artifact/deploy actions and only the
+     permissions they require.
+   - Document the Pages URL and how to preview or regenerate the docs.
+
+4. **GitHub Projects automation**
+   - Confirm the project owner, project number, status field, and option names
+     before enabling updates.
+   - Use GitHub Actions with the `gh` CLI for idempotent issue/PR item creation
+     and status transitions (for example: new issue to backlog, assigned work
+     to in progress, and merged/closed work to done).
+   - Configure the minimum required token as an Actions secret, document its
+     required Projects permissions, and keep board identifiers in repository
+     variables rather than source code.
+   - Handle missing configuration and API errors explicitly; never execute
+     issue or pull-request text as shell commands.
+
+5. **Verification and handoff**
+   - Validate workflow YAML, issue forms, label synchronization, Doxygen output,
+     and Pages deployment configuration.
+   - Exercise CI on a pull request and a push/merge; test Projects updates
+     against the selected board with representative issue and PR events.
+   - Update `README.md` and `CHANGELOG.md` with contributor instructions,
+     automation behavior, docs URL, and setup requirements.
+   - Keep each implementation commit focused and small, then squash-merge the
+     completed branch to `master`.
+
+### Implementation versioning
+
+This development plan only covers a single chore feature on the `master` branch - for this reason, it's not regarded as a version upgrade.
+- Every commit of this plan should be performed under the `chore/repository-automation` branch, and merge-based on `master` after everything is done.
+- Separate individual implementation steps of this plan into sub-branches off the `chore/repository-automation` branch, and apply commits into each branch; when the step is completed, squash-merge into `chore/repository-automation`.
+
+## Acceptance criteria
+
+- Pull requests and pushes to `master` automatically build the executable and
+  pass all existing tests.
+- Contributors can file structured bug/feature issues and follow a consistent
+  pull-request checklist.
+- API documentation is reproducible and successfully published to the agreed
+  Pages destination.
+- Configured issue and PR events update the selected Projects board through
+  `gh` without embedded credentials or duplicate items.
+- The pre-automation game is tagged/released as v1.0; this plan adds no
+  automatic future release process.
+
+## Not included
+
+- New game features or changes to the game protocol.
+- Automatic version bumps or releases after v1.0.
+- A cross-repository Pages deployment or Projects integration before their
+  target and required permissions have been confirmed.
