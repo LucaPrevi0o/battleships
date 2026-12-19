@@ -30,6 +30,7 @@ priority:high|b60205|High-priority work.
 priority:medium|fbca04|Normal-priority work.
 priority:low|0e8a16|Low-priority work.
 status:triage|d4c5f9|Needs review and prioritization.
+status:ready|0e8a16|Requirements are clear and work is ready to start.
 status:in-progress|1d76db|Work is actively in progress.
 status:blocked|b60205|Blocked by another issue or decision.
 status:done|0e8a16|Completed work.
