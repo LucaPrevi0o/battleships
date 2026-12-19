@@ -1,5 +1,6 @@
 /battleships
 /game_tests
+/ui_tests
 *.o
 *.d
 /core

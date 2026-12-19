@@ -12,6 +12,8 @@ new work is tracked under **Unreleased**.
 - Sample 10x10 player and enemy TSV boards.
 - C11 Battleships model for ship placement, shots, sinking, win detection, and
   privacy-safe player/opponent cell views.
-- `make test` target with model unit tests.
+- Terminal UI child component for raw key input, cursor navigation, ship
+  rotation, placement/fire actions, and `table.sh` rendering.
+- `make test` target with model and UI-input unit tests.
 - Development plan covering game rules, child-process architecture, TCP
   networking, implementation phases, and validation.

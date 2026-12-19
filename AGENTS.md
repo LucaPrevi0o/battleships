@@ -67,7 +67,7 @@ on their own terminal. The existing `table.sh` is the terminal board renderer.
 
 - [x] Review and complete the development plan.
 - [x] Game model and unit tests.
-- [ ] Terminal UI child.
+- [x] Terminal UI child.
 - [ ] Socket child.
 - [ ] Authoritative game flow.
 - [ ] End-to-end validation.

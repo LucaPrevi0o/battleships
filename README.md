@@ -1,8 +1,9 @@
 # Battleships
 
 A two-player Battleships game in C over TCP is planned. The project currently
-contains the board printer and a tested game-rules model; the interactive UI,
-networking, and playable application are not implemented yet.
+contains the board printer, a tested game-rules model, and a terminal UI child
+component. Networking and the parent-process integration needed for a playable
+application are not implemented yet.
 
 ## Requirements
 
@@ -15,8 +16,8 @@ networking, and playable application are not implemented yet.
 make test
 ```
 
-The test target builds with strict compiler warnings and runs the board-model
-tests. Remove the generated test executable with:
+The test target builds with strict compiler warnings and runs the game-model
+and UI-input tests. Remove the generated test executables with:
 
 ```sh
 make clean
