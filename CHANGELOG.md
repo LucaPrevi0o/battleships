@@ -41,6 +41,19 @@ that records it; phase changes are squash-merged where noted.
 - Uses the `PROJECT_TOKEN` Actions secret (classic PAT `project` and `read:org`
   scopes) and repository variables for the board, field, and status options.
 
+### Automation follow-up — 2026-12-19
+
+**Publishing and event-policy fixes:** squash merge
+[`c41058c`](https://github.com/LucaPrevi0o/battleships/commit/c41058c)
+
+- Installed Graphviz in the documentation workflow; the Pages deployment now
+  completes successfully.
+- Scoped the public-repository `pull_request_target` exception to the Projects
+  workflow, which checks out only trusted repository code.
+- Normalized the wrapped JSON response from `gh project item-list`. PR #3
+  ([follow-up fix](https://github.com/LucaPrevi0o/battleships/pull/3)) uses the
+  ID returned by `gh project item-add` to avoid an unreliable immediate refresh.
+
 ## [1.0.0] — 2026-12-19
 
 **Tag and release:** [v1.0](https://github.com/LucaPrevi0o/battleships/releases/tag/v1.0)

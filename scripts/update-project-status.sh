@@ -200,19 +200,17 @@ item_id=$(jq -r --arg url "$item_url" \
     <<<"$items_json")
 
 if [[ -z $item_id ]]; then
-    gh project item-add "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" \
-        --url "$item_url" --format json >/dev/null
-    if ! items_json=$(gh project item-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" \
-        --limit 1000 --format json); then
-        fail "The item was added, but the project item list could not be refreshed."
+    if ! added_item_json=$(gh project item-add "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" \
+        --url "$item_url" --format json); then
+        fail "Unable to add $item_url to Project $PROJECT_NUMBER."
     fi
-    if ! items_json=$(normalize_item_list <<<"$items_json"); then
-        fail "The item was added, but the project item list was invalid."
-    fi
-    item_id=$(jq -r --arg url "$item_url" \
-        '[.[] | select((.content.url // .url // "") == $url) | .id] | .[0] // empty' \
-        <<<"$items_json")
-    [[ -n $item_id ]] || fail "The item was added but could not be found in the project."
+    item_id=$(jq -er '
+        if (.id | type) == "string" then .id | select(length > 0)
+        elif (.item.id | type) == "string" then .item.id | select(length > 0)
+        else error("no item ID found")
+        end
+    ' <<<"$added_item_json") ||
+        fail "The item was added, but GitHub CLI returned no project item ID."
 fi
 
 gh project item-edit \
