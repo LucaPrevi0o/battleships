@@ -78,13 +78,12 @@ Keep automation understandable, least-privileged, and usable from the existing
 
 - [x] Contribution templates and label synchronization.
 - [x] Continuous integration workflow; local and GitHub Actions tests pass.
-- [ ] Documentation generation and publishing; Pages deployment now succeeds
-  after installing Graphviz. Wiki publishing still receives HTTP 403 because
-  `WIKI_TOKEN` cannot push to the Wiki.
+- [x] Documentation generation and publishing; Pages deployment is live and
+  Wiki synchronization completed successfully with the configured `WIKI_TOKEN`.
 - [x] GitHub Projects automation; the scoped event policy and configuration
   preflight pass. Live issue-open/close and PR-close events set the expected
   board statuses.
-- [ ] Final Wiki publication and handoff.
+- [x] Final publication, live event verification, and handoff.
 
 ### Implementation versioning
 
