@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible problem with Battleships.
+title: "[Bug]: "
+labels:
+  - bug
+  - status:triage
+body:
+  - type: markdown
+    attributes:
+      value: Before submitting, check whether this issue has already been reported.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Game rules
+        - Terminal UI
+        - Networking
+        - Build and tests
+        - Documentation and automation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start ...
+        2. Choose ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, compiler, and relevant launch commands.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove secrets and personal information before posting.
+    validations:
+      required: false
