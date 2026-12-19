@@ -90,6 +90,7 @@ run_event issues \
     '{"action":"opened","issue":{"html_url":"https://github.com/LucaPrevi0o/battleships/issues/17"}}'
 assert_option OPTION_BACKLOG
 [[ $(grep -c '^project item-add ' "$GH_TEST_CALLS") == 1 ]]
+grep -Fxq -- "ITEM_ID" "$GH_TEST_EDIT_ARGS"
 
 run_event issues \
     '{"action":"opened","issue":{"html_url":"https://github.com/LucaPrevi0o/battleships/issues/17"}}'
