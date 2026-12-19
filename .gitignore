@@ -1,0 +1,6 @@
+/battleships
+/game_tests
+*.o
+*.d
+/core
+/core.*

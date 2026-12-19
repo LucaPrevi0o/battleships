@@ -1,0 +1,17 @@
+# Changelog
+
+Notable project changes are recorded here. There are no tagged releases yet;
+new work is tracked under **Unreleased**.
+
+## Unreleased
+
+### Added
+
+- Terminal table printer with Unicode/ASCII borders, state glyphs, RGB colors,
+  side-by-side player/enemy boards, and a blinking coordinate cursor.
+- Sample 10x10 player and enemy TSV boards.
+- C11 Battleships model for ship placement, shots, sinking, win detection, and
+  privacy-safe player/opponent cell views.
+- `make test` target with model unit tests.
+- Development plan covering game rules, child-process architecture, TCP
+  networking, implementation phases, and validation.
