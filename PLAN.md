@@ -21,7 +21,7 @@ Keep automation understandable, least-privileged, and usable from the existing
   values. Confirm those before enabling event-driven updates. Never store
   project IDs, tokens, or other credentials in tracked files.
 - The selected Project uses the `Status` field with `Backlog`, `Ready`,
-  `In progress`, `In review`, and `Done` options. The `status:ready` issue
+  `In Progress`, `In review`, and `Done` options. The `status:ready` issue
   label marks requirements-complete work as Ready.
 
 ## Implementation steps
@@ -59,7 +59,7 @@ Keep automation understandable, least-privileged, and usable from the existing
      with the classic PAT `project` and `read:org` scopes.
    - Use GitHub Actions with the `gh` CLI for idempotent issue/PR item creation
      and status transitions: new issues to Backlog, `status:ready` issues to
-     Ready, assigned work to In progress, review-ready pull requests to In
+     Ready, assigned work to In Progress, review-ready pull requests to In
      review, and closed issues/PRs to Done.
    - Handle missing configuration and API errors explicitly; never execute
      issue or pull-request text as shell commands.
