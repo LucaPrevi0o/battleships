@@ -79,8 +79,8 @@ Keep automation understandable, least-privileged, and usable from the existing
 - [ ] Documentation generation and publishing; Doxygen and Pages are
   configured, the first Pages deployment awaits a `master` push, and Wiki sync
   requires the `WIKI_TOKEN` Actions secret.
-- [ ] GitHub Projects automation; the destination board and status values
-  still need confirmation.
+- [ ] GitHub Projects automation; the destination board is identified, but its
+  status field/options and authorized project access still need confirmation.
 - [ ] Final verification, handoff, and squash-merge to `master`.
 
 ### Implementation versioning
