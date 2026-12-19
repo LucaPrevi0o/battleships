@@ -17,6 +17,7 @@ test: game_tests ui_tests network_protocol_tests network_tests game_protocol_tes
 	./network_tests
 	./game_protocol_tests
 	./session_tests
+	./tests/test_project_automation.sh
 
 game_tests: include/src/game.c include/game.h tests/test_game.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) include/src/game.c tests/test_game.c -o $@

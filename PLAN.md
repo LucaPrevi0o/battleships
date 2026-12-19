@@ -20,6 +20,9 @@ Keep automation understandable, least-privileged, and usable from the existing
 - Projects automation depends on the destination board and its status-field
   values. Confirm those before enabling event-driven updates. Never store
   project IDs, tokens, or other credentials in tracked files.
+- The selected Project uses the `Status` field with `Backlog`, `Ready`,
+  `In Progress`, `In Review`, and `Done` options. The `status:ready` issue
+  label marks requirements-complete work as Ready.
 
 ## Implementation steps
 
@@ -51,14 +54,13 @@ Keep automation understandable, least-privileged, and usable from the existing
      the docs.
 
 4. **GitHub Projects automation**
-   - Confirm the project owner, project number, status field, and option names
-     before enabling updates.
+   - Use repository variables for the project owner, number, field, and status
+     option names. Configure `PROJECT_TOKEN` as a repository Actions secret
+     with the classic PAT `project` scope.
    - Use GitHub Actions with the `gh` CLI for idempotent issue/PR item creation
-     and status transitions (for example: new issue to backlog, assigned work
-     to in progress, and merged/closed work to done).
-   - Configure the minimum required token as an Actions secret, document its
-     required Projects permissions, and keep board identifiers in repository
-     variables rather than source code.
+     and status transitions: new issues to Backlog, `status:ready` issues to
+     Ready, assigned work to In Progress, review-ready pull requests to In
+     Review, and closed issues/PRs to Done.
    - Handle missing configuration and API errors explicitly; never execute
      issue or pull-request text as shell commands.
 
@@ -79,8 +81,8 @@ Keep automation understandable, least-privileged, and usable from the existing
 - [ ] Documentation generation and publishing; Doxygen and Pages are
   configured, the first Pages deployment awaits a `master` push, and Wiki sync
   requires the `WIKI_TOKEN` Actions secret.
-- [ ] GitHub Projects automation; the destination board is identified, but its
-  status field/options and authorized project access still need confirmation.
+- [ ] GitHub Projects automation; the workflow and repository configuration
+  are in place, but credential validation and live event tests are pending.
 - [ ] Final verification, handoff, and squash-merge to `master`.
 
 ### Implementation versioning
