@@ -20,11 +20,8 @@ that records it; phase changes are squash-merged where noted.
   and manual runs. It builds the game and runs the full test suite with strict
   compiler warnings.
 
-**Generated documentation and publishing:** documentation branch commits
-[`7361ff0`](https://github.com/LucaPrevi0o/battleships/commit/7361ff0),
-[`d486abb`](https://github.com/LucaPrevi0o/battleships/commit/d486abb),
-[`e81f1f0`](https://github.com/LucaPrevi0o/battleships/commit/e81f1f0), and
-[`97592ed`](https://github.com/LucaPrevi0o/battleships/commit/97592ed)
+**Generated documentation and publishing:** squash merge
+[`9a885ab`](https://github.com/LucaPrevi0o/battleships/commit/9a885ab)
 
 - Added Doxygen configuration and `make docs` for reproducible local API docs.
 - Added a GitHub Pages workflow and configured Pages to publish the generated
