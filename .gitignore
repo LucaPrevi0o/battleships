@@ -3,6 +3,8 @@
 /ui_tests
 /network_protocol_tests
 /network_tests
+/game_protocol_tests
+/session_tests
 *.o
 *.d
 /core

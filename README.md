@@ -1,9 +1,8 @@
 # Battleships
 
-A two-player Battleships game in C over TCP is planned. The project currently
-contains the board printer, a tested game-rules model, and a terminal UI child
-and socket child component. Parent-process integration needed for a playable
-application is not implemented yet.
+A two-player Battleships game in C over TCP. The host owns the authoritative
+game state; the joining player sends placement and shot requests. The parent
+process coordinates the terminal UI and socket child processes.
 
 ## Requirements
 
@@ -13,11 +12,21 @@ application is not implemented yet.
 ## Build and test
 
 ```sh
+make
 make test
 ```
 
-The test target builds with strict compiler warnings and runs the game-model,
-UI-input, protocol, and local TCP transport tests. Remove the generated test
+Start the host and then connect the second player:
+
+```sh
+./battleships host 5000
+./battleships join 127.0.0.1 5000
+```
+
+The UI controls are WASD to move, R to rotate during ship placement, Space to
+place a ship or fire, and Q to quit. The host takes the first turn. The test
+target builds with strict compiler warnings and runs model, UI, network,
+application-protocol, and authoritative-session tests. Remove generated
 executables with:
 
 ```sh
@@ -30,13 +39,18 @@ make clean
 - `include/src/` contains C implementations.
 - `tests/` contains unit tests.
 
-## Socket child
+## Process and network architecture
 
-The reusable socket child API is declared in `include/network.h`. The host
-accepts one TCP peer; the join role connects to it. Parent/child communication
-uses typed pipe messages, and TCP messages are bounded, printable ASCII lines
-with the `BS1 ` protocol prefix. The game-specific protocol and application
-event loop will be added in a later phase.
+The host accepts one TCP peer; the join role connects to it. Parent/child
+communication uses typed pipe messages, and TCP messages are bounded,
+printable ASCII lines with the `BS1 ` protocol prefix. The host validates
+placement order, readiness, turns, coordinates, and shot outcomes. Its UI
+snapshot contains its own board and observed shots only; the joining player
+never receives the host's unhit ship locations.
+
+The authoritative session logic is covered by unit tests. A complete local
+host/join match, remote quit, clean child shutdown, and terminal restoration
+have also been validated end to end.
 
 ## Preview the board printer
 

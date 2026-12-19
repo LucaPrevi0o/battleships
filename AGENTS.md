@@ -39,6 +39,10 @@ on their own terminal. The existing `table.sh` is the terminal board renderer.
 - The TCP protocol is versioned, bounded, and line-framed. The network child
   transports complete messages; the parent validates their type, phase, turn,
   coordinates, and placement/shot legality.
+- The application protocol defines ordered fleet placement, readiness, start,
+  fire requests, shot results, wins, and clean quit messages. The host parent
+  applies every remote request to authoritative boards; the join parent keeps
+  its own fleet and only observed enemy-cell results.
 - Host and join commands are `./battleships host <port>` and
   `./battleships join <host> <port>`.
 - Shutdown closes pipes and sockets, restores the terminal, and waits for
@@ -69,8 +73,8 @@ on their own terminal. The existing `table.sh` is the terminal board renderer.
 - [x] Game model and unit tests.
 - [x] Terminal UI child.
 - [x] Socket child.
-- [ ] Authoritative game flow.
-- [ ] End-to-end validation.
+- [x] Authoritative game flow.
+- [x] End-to-end validation.
 
 ## Versioning
 

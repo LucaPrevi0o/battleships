@@ -18,7 +18,9 @@ new work is tracked under **Unreleased**.
   rotation, placement/fire actions, and `table.sh` rendering.
 - Host/join TCP socket child with bounded, versioned line framing and typed
   parent-child IPC events.
-- `make test` target with model, UI-input, protocol, and loopback transport
-  tests.
+- Versioned game messages and authoritative setup, turn, shot, win, quit, and
+  disconnect coordination between the UI and socket children.
+- `battleships` host/join executable and `make test` coverage for model,
+  UI-input, protocols, session flow, and loopback transport.
 - Development plan covering game rules, child-process architecture, TCP
   networking, implementation phases, and validation.
