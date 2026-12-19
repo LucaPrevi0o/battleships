@@ -89,9 +89,9 @@ automatically for terminal output when `~/.bash_commands` is available.
   `./scripts/sync-labels.sh` from the repository root.
 - The Projects workflow adds issues and pull requests to the configured board
   and updates their status: new issues go to Backlog, applying the
-  `status:ready` label moves an issue to Ready, assignment moves work to In
-  Progress, review-ready pull requests go to In Review, and closed issues or
-  pull requests go to Done. Draft pull requests are In Progress.
+`status:ready` label moves an issue to Ready, assignment moves work to In
+progress, review-ready pull requests go to In review, and closed issues or
+pull requests go to Done. Draft pull requests are In progress.
 - Configure the repository Actions secret `PROJECT_TOKEN` with a classic
   personal access token that has the `project` and `read:org` scopes. Set the
   repository variables `PROJECT_OWNER`, `PROJECT_NUMBER`, and

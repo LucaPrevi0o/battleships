@@ -21,7 +21,7 @@ case "$1 $2" in
         ;;
     "project field-list")
         printf '%s\n' \
-            '{"fields":[{"id":"FIELD_ID","name":"Status","type":"ProjectV2SingleSelectField","options":[{"id":"OPTION_BACKLOG","name":"Backlog"},{"id":"OPTION_READY","name":"Ready"},{"id":"OPTION_PROGRESS","name":"In Progress"},{"id":"OPTION_REVIEW","name":"In Review"},{"id":"OPTION_DONE","name":"Done"}]}]}'
+            '{"fields":[{"id":"FIELD_ID","name":"Status","type":"ProjectV2SingleSelectField","options":[{"id":"OPTION_BACKLOG","name":"Backlog"},{"id":"OPTION_READY","name":"Ready"},{"id":"OPTION_PROGRESS","name":"In progress"},{"id":"OPTION_REVIEW","name":"In review"},{"id":"OPTION_DONE","name":"Done"}]}]}'
         ;;
     "project item-list")
         if [[ -f $GH_TEST_ITEM_FILE ]]; then
@@ -66,8 +66,8 @@ export PROJECT_NUMBER=5
 export PROJECT_STATUS_FIELD=Status
 export PROJECT_STATUS_BACKLOG=Backlog
 export PROJECT_STATUS_READY=Ready
-export PROJECT_STATUS_IN_PROGRESS='In Progress'
-export PROJECT_STATUS_IN_REVIEW='In Review'
+export PROJECT_STATUS_IN_PROGRESS='In progress'
+export PROJECT_STATUS_IN_REVIEW='In review'
 export PROJECT_STATUS_DONE=Done
 export GITHUB_REPOSITORY=LucaPrevi0o/battleships
 export GITHUB_EVENT_PATH="$temp_dir/event.json"
