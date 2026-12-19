@@ -149,6 +149,9 @@ field_id=$(jq -er --arg field "$PROJECT_STATUS_FIELD" \
     fail "Project status field '$PROJECT_STATUS_FIELD' has no ID."
 
 if [[ $validate_only == 1 ]]; then
+    available_options=$(jq -r --arg field "$PROJECT_STATUS_FIELD" \
+        '[.[] | select(.name == $field) | .options[]? | .name] | join(", ")' \
+        <<<"$fields_json")
     for status in \
         "$PROJECT_STATUS_BACKLOG" \
         "$PROJECT_STATUS_READY" \
@@ -159,7 +162,7 @@ if [[ $validate_only == 1 ]]; then
             '[.[] | select(.name == $field) | .options[]? | select(.name == $status)] | length' \
             <<<"$fields_json")
         [[ $option_count == 1 ]] ||
-            fail "Project status option '$status' is missing or ambiguous."
+            fail "Project status option '$status' is missing or ambiguous. Available options: $available_options"
     done
     printf 'Project configuration is valid for %s/%s (%s).\n' \
         "$PROJECT_OWNER" "$PROJECT_NUMBER" "$PROJECT_STATUS_FIELD"
