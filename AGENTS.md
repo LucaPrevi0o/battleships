@@ -80,5 +80,5 @@ on their own terminal. The existing `table.sh` is the terminal board renderer.
 
 - The local Git repository keeps track of every update. The initial implementation commit was created at the end of step 2. `.gitignore` excludes generated test binaries and build artifacts.
 - Every further implementation step should be performed in a separate branch and squash-merged on the `master` branch when fully implemented and tested.
-- Every branch should contain multiple commits to split the progress on every phase. If this file needs to be updated, it should be reported in the commit description.
-- A changelog Markdown file and README should be created before proceeding to next step and maintained at every step of development.
+- Every branch should contain multiple commits to split the progress on every phase (around 300 changes per commit at most). In order to keep track of smaller patches, the use of `.diff` files that contain incremental updates is suggested: a small portion of code update is applied, a `.diff` file containing such updates is saved, then another incremental update can be performed, in order to keep track of smaller individual changes.
+- The `CHANGELOG` and `README` files should be updated reflecting recent changes and/or updates, as wella s this file (if needed). If this file needs to be updated, it should be reported in the commit description.
