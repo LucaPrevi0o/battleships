@@ -51,8 +51,9 @@ that records it; phase changes are squash-merged where noted.
 - Scoped the public-repository `pull_request_target` exception to the Projects
   workflow, which checks out only trusted repository code.
 - Normalized the wrapped JSON response from `gh project item-list`. PR #3
-  ([follow-up fix](https://github.com/LucaPrevi0o/battleships/pull/3)) uses the
-  ID returned by `gh project item-add` to avoid an unreliable immediate refresh.
+  merged as [`f8ff602`](https://github.com/LucaPrevi0o/battleships/commit/f8ff602)
+  uses the ID returned by `gh project item-add` to avoid an unreliable immediate
+  refresh. Live issue and PR status transitions were verified on the board.
 
 ## [1.0.0] — 2026-12-19
 
