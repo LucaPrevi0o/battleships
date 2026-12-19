@@ -121,7 +121,7 @@ if [[ $validate_only == 1 ]]; then
 fi
 
 if ! project_json=$(gh project view "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" --format json); then
-    fail "Unable to read Project $PROJECT_NUMBER for $PROJECT_OWNER."
+    fail "Unable to read Project $PROJECT_NUMBER for $PROJECT_OWNER. Ensure PROJECT_TOKEN has the project and read:org scopes and can access this board."
 fi
 project_id=$(jq -er '.id | strings | select(length > 0)' <<<"$project_json") ||
     fail "GitHub CLI returned no project ID."

@@ -56,7 +56,7 @@ Keep automation understandable, least-privileged, and usable from the existing
 4. **GitHub Projects automation**
    - Use repository variables for the project owner, number, field, and status
      option names. Configure `PROJECT_TOKEN` as a repository Actions secret
-     with the classic PAT `project` scope.
+     with the classic PAT `project` and `read:org` scopes.
    - Use GitHub Actions with the `gh` CLI for idempotent issue/PR item creation
      and status transitions: new issues to Backlog, `status:ready` issues to
      Ready, assigned work to In Progress, review-ready pull requests to In

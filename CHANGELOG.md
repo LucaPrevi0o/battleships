@@ -36,8 +36,8 @@ that records it; phase changes are squash-merged where noted.
 - Added the `status:ready` label to mark issues whose requirements are ready to
   start, plus a manual workflow run that validates Project access and status
   configuration.
-- Uses the `PROJECT_TOKEN` Actions secret and repository variables for the
-  board, field, and status option names.
+- Uses the `PROJECT_TOKEN` Actions secret (classic PAT `project` and `read:org`
+  scopes) and repository variables for the board, field, and status options.
 
 ## [1.0.0] — 2026-12-19
 

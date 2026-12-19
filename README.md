@@ -93,9 +93,9 @@ automatically for terminal output when `~/.bash_commands` is available.
   Progress, review-ready pull requests go to In Review, and closed issues or
   pull requests go to Done. Draft pull requests are In Progress.
 - Configure the repository Actions secret `PROJECT_TOKEN` with a classic
-  personal access token that has the `project` scope. Set the repository
-  variables `PROJECT_OWNER`, `PROJECT_NUMBER`, `PROJECT_STATUS_FIELD`, and
-  `PROJECT_STATUS_BACKLOG`, `PROJECT_STATUS_READY`,
+  personal access token that has the `project` and `read:org` scopes. Set the
+  repository variables `PROJECT_OWNER`, `PROJECT_NUMBER`, and
+  `PROJECT_STATUS_FIELD`, plus `PROJECT_STATUS_BACKLOG`, `PROJECT_STATUS_READY`,
   `PROJECT_STATUS_IN_PROGRESS`, `PROJECT_STATUS_IN_REVIEW`, and
   `PROJECT_STATUS_DONE` to match the board. Manually dispatch the Projects
   workflow to validate the token, field, and status options.
