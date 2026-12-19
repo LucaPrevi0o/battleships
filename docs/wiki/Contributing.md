@@ -27,6 +27,9 @@ maintainers can synchronize the standard label set with:
 scripts/sync-labels.sh
 ```
 
+Apply the `status:ready` label when an issue's requirements are clear and it is
+ready to start. The Projects workflow uses it to update the board status.
+
 Pull requests should describe the change, link the related issue, list tests
 and manual checks, and update the README, CHANGELOG, or AGENTS plan when
 relevant.

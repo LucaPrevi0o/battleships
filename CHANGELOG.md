@@ -29,6 +29,18 @@ that records it; phase changes are squash-merged where noted.
 - Added Markdown contributor guides and a Wiki synchronization workflow,
   which requires the repository's `WIKI_TOKEN` Actions secret.
 
+### GitHub Projects automation — 2026-12-19
+
+**Squash merge:** [`3428af9`](https://github.com/LucaPrevi0o/battleships/commit/3428af9)
+
+- Added an Actions workflow that idempotently adds issues and pull requests to
+  the configured Project and maps issue/PR events to the agreed status values.
+- Added the `status:ready` label to mark issues whose requirements are ready to
+  start, plus a manual workflow run that validates Project access and status
+  configuration.
+- Uses the `PROJECT_TOKEN` Actions secret (classic PAT `project` and `read:org`
+  scopes) and repository variables for the board, field, and status options.
+
 ## [1.0.0] — 2026-12-19
 
 **Tag and release:** [v1.0](https://github.com/LucaPrevi0o/battleships/releases/tag/v1.0)

@@ -87,11 +87,22 @@ automatically for terminal output when `~/.bash_commands` is available.
 - Issue and pull-request templates are available in GitHub. To create or update
   the repository's standard labels, authenticate with `gh` and run
   `./scripts/sync-labels.sh` from the repository root.
+- The Projects workflow adds issues and pull requests to the configured board
+  and updates their status: new issues go to Backlog, applying the
+`status:ready` label moves an issue to Ready, assignment moves work to In
+Progress, review-ready pull requests go to In review, and closed issues or
+pull requests go to Done. Draft pull requests are In Progress.
+- Configure the repository Actions secret `PROJECT_TOKEN` with a classic
+  personal access token that has the `project` and `read:org` scopes. Set the
+  repository variables `PROJECT_OWNER`, `PROJECT_NUMBER`, and
+  `PROJECT_STATUS_FIELD`, plus `PROJECT_STATUS_BACKLOG`, `PROJECT_STATUS_READY`,
+  `PROJECT_STATUS_IN_PROGRESS`, `PROJECT_STATUS_IN_REVIEW`, and
+  `PROJECT_STATUS_DONE` to match the board. Manually dispatch the Projects
+  workflow to validate the token, field, and status options.
 
 ## Game rules
 
 The model uses a 10x10 board and ships of lengths 5, 4, 3, 3, 2, 2, and 2.
 Ships cannot overlap or touch, including diagonally. See
 [`AGENTS.md`](./AGENTS.md) for the development plan, process architecture,
-controls, and implementation history. GitHub Projects automation is not yet
-configured; it requires confirmation of the target board and its status values.
+controls, and implementation history.
