@@ -2,9 +2,12 @@
 
 usage() {
     cat <<EOF
-Usage: $0 <cell_width> <cell_height> [rows] [cols] [options]
+Usage: $0 [<cell_width> <cell_height> [rows] [cols]] [options]
 
 Options:
+  --config FILE         Read defaults from a key=value config file
+  --cell-width N        Cell width (default: 1)
+  --cell-height N       Cell height (default: 1)
   --rows N             Number of table rows
   --cols N             Number of table columns
   --style STYLE        unicode, ascii, or none (default: unicode)
@@ -27,6 +30,11 @@ Unicode symbols: · water/unknown, ■ ship, × hit, ○ miss, ▣ sunk.
 Enemy S states are rendered as unknown.
 Example: $0 1 1 10 10 --player player.tsv --enemy enemy.tsv --row-labels --col-labels
          $0 1 1 10 10 --player player.tsv --enemy enemy.tsv --cursor enemy:B4
+Settings are applied in this order (later wins): built-in defaults, config
+file, command-line options. The config file is --config FILE, otherwise
+\$BATTLESHIPS_CONFIG, \$XDG_CONFIG_HOME/battleships/table.conf, or
+./battleships.conf, whichever exists first.
+
 Cell contents can also be piped through stdin in single-table mode.
 EOF
 }
@@ -45,23 +53,15 @@ if (($# == 1)) && [[ $1 == -h || $1 == --help ]]; then
     exit 0
 fi
 
-if (($# < 2)); then
+if (($# == 0)); then
     usage >&2
     exit 2
 fi
 
-cell_width=$1
-cell_height=$2
-shift 2
-
-if ! is_positive_integer "$cell_width" || ! is_positive_integer "$cell_height"; then
-    fail "cell_width and cell_height must be positive integers"
-fi
-cell_width=$((10#$cell_width))
-cell_height=$((10#$cell_height))
-
 rows=3
 cols=3
+config_file=
+config_explicit=0
 style=unicode
 alignment=left
 padding=0
@@ -78,15 +78,113 @@ cursor_glyph='>'
 cursor_glyph_set=0
 positional_count=0
 
+cell_width=1
+cell_height=1
+declare -A custom_symbols color_specs
+color_specs=(
+    [water]='DIM TURQUOISE'
+    [ship]='BOLD BLUE'
+    [hit]='BOLD RED'
+    [miss]='BOLD BLUE'
+    [sunk]='BOLD PURPLE'
+)
+cursor_blink=on
+
+trim() {
+    local text=$1
+    text=${text#"${text%%[![:space:]]*}"}
+    text=${text%"${text##*[![:space:]]}"}
+    printf '%s' "$text"
+}
+
+# Reads a key=value file. Values are validated by the same checks used for
+# command-line options later on; the file is parsed, never sourced.
+load_config() {
+    local file=$1 line key value lineno=0 state
+    while IFS= read -r line || [[ -n $line ]]; do
+        ((lineno += 1))
+        line=$(trim "${line%$'\r'}")
+        [[ -z $line || $line == \#* ]] && continue
+        [[ $line == *=* ]] || fail "$file:$lineno: expected key=value"
+        key=$(trim "${line%%=*}")
+        value=$(trim "${line#*=}")
+        if ((${#value} >= 2)) && [[ ( $value == \"*\" ) || ( $value == \'*\' ) ]]; then
+            value=${value:1:${#value}-2}
+        fi
+        case $key in
+            cell_width) cell_width=$value ;;
+            cell_height) cell_height=$value ;;
+            padding) padding=$value ;;
+            align) alignment=$value ;;
+            style) style=$value ;;
+            symbols) symbols=$value ;;
+            color) color_mode=$value ;;
+            colors_file) colors_file=${value/#\~/$HOME} ;;
+            cursor_glyph) cursor_glyph=$value ;;
+            cursor_blink)
+                [[ $value == on || $value == off ]] || fail "$file:$lineno: cursor_blink must be on or off"
+                cursor_blink=$value
+                ;;
+            symbol_*)
+                state=${key#symbol_}
+                [[ -n ${color_specs[$state]+x} ]] || fail "$file:$lineno: unknown state '$state'"
+                [[ ${#value} -eq 1 ]] || fail "$file:$lineno: $key must be a single character"
+                custom_symbols[$state]=$value
+                ;;
+            color_*)
+                state=${key#color_}
+                [[ -n ${color_specs[$state]+x} ]] || fail "$file:$lineno: unknown state '$state'"
+                [[ $value =~ ^[A-Za-z+]+[[:space:]]+[A-Za-z]+$ ]] || fail "$file:$lineno: $key must look like 'BOLD RED'"
+                color_specs[$state]=$value
+                ;;
+            *) fail "$file:$lineno: unknown config key '$key'" ;;
+        esac
+    done <"$file"
+}
+
+# --config is found before the main parse so that command-line options win.
+args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+    if [[ ${args[i]} == --config ]]; then
+        ((i + 1 < ${#args[@]})) || fail "--config requires a value"
+        config_file=${args[i + 1]}
+        config_explicit=1
+    fi
+done
+if ((!config_explicit)); then
+    for candidate in "${BATTLESHIPS_CONFIG:-}" \
+        "${XDG_CONFIG_HOME:-$HOME/.config}/battleships/table.conf" \
+        ./battleships.conf; do
+        if [[ -n $candidate && -r $candidate ]]; then
+            config_file=$candidate
+            break
+        fi
+    done
+fi
+if [[ -n $config_file ]]; then
+    [[ -r $config_file ]] || fail "cannot read config file: $config_file"
+    load_config "$config_file"
+fi
+
+# Legacy form: <cell_width> <cell_height> as the first two positionals.
+if (($# >= 2)) && [[ $1 != -* && $2 != -* ]]; then
+    cell_width=$1
+    cell_height=$2
+    shift 2
+fi
+
 while (($#)); do
     case $1 in
-        --rows|--cols|--style|--align|--padding|--input|--player|--enemy|--symbols|--color|--colors-file|--cursor|--cursor-glyph)
+        --config|--cell-width|--cell-height|--rows|--cols|--style|--align|--padding|--input|--player|--enemy|--symbols|--color|--colors-file|--cursor|--cursor-glyph)
             option=$1
             (($# >= 2)) || fail "$option requires a value"
             value=$2
             shift 2
             case $option in
-                --rows) rows=$value ;;
+                --config) ;; # already handled before parsing
+            --cell-width) cell_width=$value ;;
+            --cell-height) cell_height=$value ;;
+            --rows) rows=$value ;;
                 --cols) cols=$value ;;
                 --style) style=$value ;;
                 --align) alignment=$value ;;
@@ -130,6 +228,12 @@ while (($#)); do
             ;;
     esac
 done
+
+if ! is_positive_integer "$cell_width" || ! is_positive_integer "$cell_height"; then
+    fail "cell_width and cell_height must be positive integers"
+fi
+cell_width=$((10#$cell_width))
+cell_height=$((10#$cell_height))
 
 if ! is_positive_integer "$rows" || ! is_positive_integer "$cols"; then
     fail "rows and cols must be positive integers"
@@ -214,16 +318,26 @@ declare -A state_colors
 reset_color=
 cursor_color=
 if ((color_enabled)); then
-    state_colors[water]=$(get_ansi_color DIM TURQUOISE '') || fail "could not create water color"
-    state_colors[ship]=$(get_ansi_color BOLD BLUE '') || fail "could not create ship color"
-    state_colors[hit]=$(get_ansi_color BOLD RED '') || fail "could not create hit color"
-    state_colors[miss]=$(get_ansi_color BOLD BLUE '') || fail "could not create miss color"
-    state_colors[sunk]=$(get_ansi_color BOLD PURPLE '') || fail "could not create sunk color"
+    for category in "${!color_specs[@]}"; do
+        read -r color_style color_name <<<"${color_specs[$category]}"
+        state_colors[$category]=$(get_ansi_color "$color_style" "$color_name" '') ||
+            fail "could not create $category color"
+    done
     reset_color=$(get_ansi_color RESET '' '') || fail "could not create reset style"
     if ((cursor_enabled)); then
-        cursor_color=$(get_ansi_color 'BLINK+BOLD' ORANGE '') || fail "could not create blinking cursor style"
+        cursor_color=$(get_ansi_color "$([[ $cursor_blink == on ]] && echo 'BLINK+BOLD' || echo BOLD)" ORANGE '') || fail "could not create blinking cursor style"
     fi
 fi
+
+declare -A symbol_map
+if [[ $symbols == unicode ]]; then
+    symbol_map=([water]=· [ship]=■ [hit]=× [miss]=○ [sunk]=▣)
+else
+    symbol_map=([water]=. [ship]=S [hit]=X [miss]=o [sunk]='#')
+fi
+for category in "${!custom_symbols[@]}"; do
+    symbol_map[$category]=${custom_symbols[$category]}
+done
 
 declare -a cells player_cells enemy_cells
 
@@ -363,23 +477,7 @@ set_game_cell() {
         *) fail "unsupported game state: '$state'" ;;
     esac
 
-    if [[ $symbols == unicode ]]; then
-        case $category in
-            water) text=· ;;
-            ship) text=■ ;;
-            hit) text=× ;;
-            miss) text=○ ;;
-            sunk) text=▣ ;;
-        esac
-    else
-        case $category in
-            water) text=. ;;
-            ship) text=S ;;
-            hit) text=X ;;
-            miss) text=o ;;
-            sunk) text='#' ;;
-        esac
-    fi
+    text=${symbol_map[$category]}
     cell_color=${state_colors[$category]-}
 }
 

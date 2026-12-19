@@ -176,7 +176,7 @@ static int render_snapshot(const UiSnapshot *snapshot,
         goto cleanup;
     }
     if (printer == 0) {
-        execl(table_script, table_script, "1", "1", "10", "10",
+        execl(table_script, table_script, "--rows", "10", "--cols", "10",
               "--player", player_path, "--enemy", enemy_path,
               "--row-labels", "--col-labels", "--cursor", cursor,
               (char *)NULL);
