@@ -1,11 +1,41 @@
 # Changelog
 
-Notable project changes are recorded here. No releases have been tagged, so
-the completed project history is listed under **Unreleased**. Each milestone
-links to the commit on `master` that records it; phase commits were squash-merged
-where noted.
+Notable project changes are recorded here. Each milestone links to the commit
+that records it; phase changes are squash-merged where noted.
 
 ## Unreleased
+
+### Repository automation — 2026-12-19
+
+**Contribution templates and labels:** [`f635384`](https://github.com/LucaPrevi0o/battleships/commit/f635384)
+
+- Added structured bug-report and feature-request forms, a template chooser,
+  and a pull-request checklist.
+- Added an idempotent `gh` script to create or update issue type, priority, and
+  status labels.
+
+**Continuous integration:** [`d767dab`](https://github.com/LucaPrevi0o/battleships/commit/d767dab)
+
+- Added GitHub Actions CI for branch pushes, pull requests targeting `master`,
+  and manual runs. It builds the game and runs the full test suite with strict
+  compiler warnings.
+
+**Generated documentation and publishing:** documentation branch commits
+[`7361ff0`](https://github.com/LucaPrevi0o/battleships/commit/7361ff0),
+[`d486abb`](https://github.com/LucaPrevi0o/battleships/commit/d486abb),
+[`e81f1f0`](https://github.com/LucaPrevi0o/battleships/commit/e81f1f0), and
+[`97592ed`](https://github.com/LucaPrevi0o/battleships/commit/97592ed)
+
+- Added Doxygen configuration and `make docs` for reproducible local API docs.
+- Added a GitHub Pages workflow and configured Pages to publish the generated
+  documentation.
+- Added Markdown contributor guides and a Wiki synchronization workflow,
+  which requires the repository's `WIKI_TOKEN` Actions secret.
+
+## [1.0.0] — 2026-12-19
+
+**Tag and release:** [v1.0](https://github.com/LucaPrevi0o/battleships/releases/tag/v1.0)
+at [`59a9af3`](https://github.com/LucaPrevi0o/battleships/commit/59a9af3).
 
 ### Authoritative multiplayer game flow — 2026-12-19
 

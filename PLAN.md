@@ -72,6 +72,17 @@ Keep automation understandable, least-privileged, and usable from the existing
    - Keep each implementation commit focused and small, then squash-merge the
      completed branch to `master`.
 
+## Progress
+
+- [x] Contribution templates and label synchronization.
+- [x] Continuous integration workflow; local and GitHub Actions tests pass.
+- [ ] Documentation generation and publishing; Doxygen and Pages are
+  configured, the first Pages deployment awaits a `master` push, and Wiki sync
+  requires the `WIKI_TOKEN` Actions secret.
+- [ ] GitHub Projects automation; the destination board and status values
+  still need confirmation.
+- [ ] Final verification, handoff, and squash-merge to `master`.
+
 ### Implementation versioning
 
 This development plan only covers a single chore feature on the `master` branch - for this reason, it's not regarded as a version upgrade.
