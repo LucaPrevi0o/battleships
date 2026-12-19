@@ -8,16 +8,15 @@ Keep automation understandable, least-privileged, and usable from the existing
 
 ## Scope and decisions
 
-- Treat the current `master` state as the stable v1.0 baseline. Before merging
-  automation changes, verify that the `v1.0` tag does not already exist and
-  create the v1.0 release from that baseline using `CHANGELOG.md` as its notes.
-- Do not automate later versioning or releases in this phase.
-- Generate API documentation from the C headers with Doxygen, alongside the
-  existing Markdown project documentation.
-- Prefer publishing to this repository's GitHub Pages site. Confirm whether
-  Pages should instead target a separate documentation repository before
-  configuring deployment; cross-repository publishing would require a
-  separately configured credential.
+- The stable game is released as v1.0 from commit `59a9af3`; use
+  `CHANGELOG.md` for the release notes. Do not automate later versioning or
+  releases in this phase.
+- Generate API documentation from the C headers with Doxygen and publish it to
+  this repository's GitHub Pages site.
+- Also publish contributor guides to the GitHub Wiki at
+  `https://github.com/LucaPrevi0o/battleships.wiki.git`. Keep the Wiki content
+  as Markdown; generated API HTML belongs on Pages. Wiki publishing requires a
+  separately configured `WIKI_TOKEN` secret with write access to the Wiki.
 - Projects automation depends on the destination board and its status-field
   values. Confirm those before enabling event-driven updates. Never store
   project IDs, tokens, or other credentials in tracked files.
@@ -46,7 +45,10 @@ Keep automation understandable, least-privileged, and usable from the existing
    - Publish the generated site on changes to `master` and allow manual
      deployment. Use GitHub Pages artifact/deploy actions and only the
      permissions they require.
-   - Document the Pages URL and how to preview or regenerate the docs.
+   - Maintain contributor guide pages in Markdown and synchronize them to the
+     selected GitHub Wiki on changes to `master`.
+   - Document the Pages URL, Wiki sync secret, and how to preview or regenerate
+     the docs.
 
 4. **GitHub Projects automation**
    - Confirm the project owner, project number, status field, and option names
@@ -70,6 +72,17 @@ Keep automation understandable, least-privileged, and usable from the existing
    - Keep each implementation commit focused and small, then squash-merge the
      completed branch to `master`.
 
+## Progress
+
+- [x] Contribution templates and label synchronization.
+- [x] Continuous integration workflow; local and GitHub Actions tests pass.
+- [ ] Documentation generation and publishing; Doxygen and Pages are
+  configured, the first Pages deployment awaits a `master` push, and Wiki sync
+  requires the `WIKI_TOKEN` Actions secret.
+- [ ] GitHub Projects automation; the destination board and status values
+  still need confirmation.
+- [ ] Final verification, handoff, and squash-merge to `master`.
+
 ### Implementation versioning
 
 This development plan only covers a single chore feature on the `master` branch - for this reason, it's not regarded as a version upgrade.
@@ -83,7 +96,7 @@ This development plan only covers a single chore feature on the `master` branch 
 - Contributors can file structured bug/feature issues and follow a consistent
   pull-request checklist.
 - API documentation is reproducible and successfully published to the agreed
-  Pages destination.
+  Pages destination, and contributor guides are published to the selected Wiki.
 - Configured issue and PR events update the selected Projects board through
   `gh` without embedded credentials or duplicate items.
 - The pre-automation game is tagged/released as v1.0; this plan adds no
@@ -93,5 +106,5 @@ This development plan only covers a single chore feature on the `master` branch 
 
 - New game features or changes to the game protocol.
 - Automatic version bumps or releases after v1.0.
-- A cross-repository Pages deployment or Projects integration before their
-  target and required permissions have been confirmed.
+- Projects integration before its target board and required permissions have
+  been confirmed.

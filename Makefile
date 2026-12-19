@@ -2,9 +2,13 @@ CC ?= cc
 CPPFLAGS ?= -Iinclude
 CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic -Werror -O2
 
-.PHONY: all test clean
+.PHONY: all docs test clean
 
 all: battleships
+
+docs:
+	mkdir -p build/docs
+	doxygen Doxyfile
 
 test: game_tests ui_tests network_protocol_tests network_tests game_protocol_tests session_tests
 	./game_tests
@@ -37,3 +41,4 @@ battleships: main.c include/src/app.c include/src/app_loop.c include/src/session
 
 clean:
 	rm -f battleships game_tests ui_tests network_protocol_tests network_tests game_protocol_tests session_tests
+	rm -rf build/docs
