@@ -81,10 +81,10 @@ Keep automation understandable, least-privileged, and usable from the existing
 - [ ] Documentation generation and publishing; Pages deployment now succeeds
   after installing Graphviz. Wiki publishing still receives HTTP 403 because
   `WIKI_TOKEN` cannot push to the Wiki.
-- [ ] GitHub Projects automation; the scoped event policy and read-only
-  configuration preflight pass. A live PR event exposed an item-list timing
-  issue; the returned-ID fix is in PR #3, and issue-event verification remains.
-- [ ] Final publication, live event verification, and handoff.
+- [x] GitHub Projects automation; the scoped event policy and configuration
+  preflight pass. Live issue-open/close and PR-close events set the expected
+  board statuses.
+- [ ] Final Wiki publication and handoff.
 
 ### Implementation versioning
 
