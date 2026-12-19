@@ -129,8 +129,16 @@ project_id=$(jq -er '.id | strings | select(length > 0)' <<<"$project_json") ||
 if ! fields_json=$(gh project field-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" --format json); then
     fail "Unable to read fields from Project $PROJECT_NUMBER."
 fi
-jq -e 'type == "array"' <<<"$fields_json" >/dev/null ||
+if ! fields_json=$(jq -ce '
+    if type == "array" then .
+    elif (.fields | type) == "array" then .fields
+    elif (.fields.nodes | type) == "array" then .fields.nodes
+    elif (.nodes | type) == "array" then .nodes
+    else error("no field array found")
+    end
+' <<<"$fields_json"); then
     fail "GitHub CLI returned an invalid project field list."
+fi
 field_count=$(jq --arg field "$PROJECT_STATUS_FIELD" \
     '[.[] | select(.name == $field)] | length' <<<"$fields_json")
 [[ $field_count == 1 ]] ||

@@ -21,7 +21,7 @@ case "$1 $2" in
         ;;
     "project field-list")
         printf '%s\n' \
-            '[{"id":"FIELD_ID","name":"Status","type":"ProjectV2SingleSelectField","options":[{"id":"OPTION_BACKLOG","name":"Backlog"},{"id":"OPTION_READY","name":"Ready"},{"id":"OPTION_PROGRESS","name":"In Progress"},{"id":"OPTION_REVIEW","name":"In Review"},{"id":"OPTION_DONE","name":"Done"}]}]'
+            '{"fields":[{"id":"FIELD_ID","name":"Status","type":"ProjectV2SingleSelectField","options":[{"id":"OPTION_BACKLOG","name":"Backlog"},{"id":"OPTION_READY","name":"Ready"},{"id":"OPTION_PROGRESS","name":"In Progress"},{"id":"OPTION_REVIEW","name":"In Review"},{"id":"OPTION_DONE","name":"Done"}]}]}'
         ;;
     "project item-list")
         if [[ -f $GH_TEST_ITEM_FILE ]]; then
