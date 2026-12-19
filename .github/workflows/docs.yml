@@ -21,10 +21,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Install Doxygen
+      - name: Install Doxygen and Graphviz
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes doxygen
+          sudo apt-get install --no-install-recommends --yes doxygen graphviz
       - name: Generate API and project docs
         run: make docs
       - name: Upload Pages artifact
