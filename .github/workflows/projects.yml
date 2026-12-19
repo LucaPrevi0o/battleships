@@ -1,0 +1,58 @@
+name: Projects
+
+on:
+  push:
+    branches:
+      - chore/automation-projects
+  issues:
+    types:
+      - opened
+      - reopened
+      - assigned
+      - labeled
+      - unlabeled
+      - closed
+  pull_request_target:
+    branches:
+      - master
+    types:
+      - opened
+      - reopened
+      - assigned
+      - ready_for_review
+      - converted_to_draft
+      - closed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: projects-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update Project status
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out trusted repository scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Update or validate Project status
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          PROJECT_OWNER: ${{ vars.PROJECT_OWNER }}
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER }}
+          PROJECT_STATUS_FIELD: ${{ vars.PROJECT_STATUS_FIELD }}
+          PROJECT_STATUS_BACKLOG: ${{ vars.PROJECT_STATUS_BACKLOG }}
+          PROJECT_STATUS_READY: ${{ vars.PROJECT_STATUS_READY }}
+          PROJECT_STATUS_IN_PROGRESS: ${{ vars.PROJECT_STATUS_IN_PROGRESS }}
+          PROJECT_STATUS_IN_REVIEW: ${{ vars.PROJECT_STATUS_IN_REVIEW }}
+          PROJECT_STATUS_DONE: ${{ vars.PROJECT_STATUS_DONE }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: scripts/update-project-status.sh
