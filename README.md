@@ -23,6 +23,12 @@ and UI-input tests. Remove the generated test executables with:
 make clean
 ```
 
+## Source layout
+
+- `include/` contains public C headers.
+- `include/src/` contains C implementations.
+- `tests/` contains unit tests.
+
 ## Preview the board printer
 
 The sample files contain 10x10 player and enemy-field states:

@@ -7,6 +7,8 @@ new work is tracked under **Unreleased**.
 
 ### Added
 
+- Public headers, C implementations, and tests are organized under `include/`,
+  `include/src/`, and `tests/`, respectively.
 - Terminal table printer with Unicode/ASCII borders, state glyphs, RGB colors,
   side-by-side player/enemy boards, and a blinking coordinate cursor.
 - Sample 10x10 player and enemy TSV boards.
