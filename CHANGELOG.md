@@ -1,11 +1,50 @@
 # Changelog
 
-Notable project changes are recorded here. No releases have been tagged, so
-the completed project history is listed under **Unreleased**. Each milestone
-links to the commit on `master` that records it; phase commits were squash-merged
-where noted.
+Notable project changes are recorded here. Each milestone links to the commit
+that records it; phase changes are squash-merged where noted.
 
 ## Unreleased
+
+### Repository automation — 2026-12-19
+
+**Contribution templates and labels:** [`f635384`](https://github.com/LucaPrevi0o/battleships/commit/f635384)
+
+- Added structured bug-report and feature-request forms, a template chooser,
+  and a pull-request checklist.
+- Added an idempotent `gh` script to create or update issue type, priority, and
+  status labels.
+
+**Continuous integration:** [`d767dab`](https://github.com/LucaPrevi0o/battleships/commit/d767dab)
+
+- Added GitHub Actions CI for branch pushes, pull requests targeting `master`,
+  and manual runs. It builds the game and runs the full test suite with strict
+  compiler warnings.
+
+**Generated documentation and publishing:** squash merge
+[`9a885ab`](https://github.com/LucaPrevi0o/battleships/commit/9a885ab)
+
+- Added Doxygen configuration and `make docs` for reproducible local API docs.
+- Added a GitHub Pages workflow and configured Pages to publish the generated
+  documentation.
+- Added Markdown contributor guides and a Wiki synchronization workflow,
+  which requires the repository's `WIKI_TOKEN` Actions secret.
+
+### GitHub Projects automation — 2026-12-19
+
+**Squash merge:** [`3428af9`](https://github.com/LucaPrevi0o/battleships/commit/3428af9)
+
+- Added an Actions workflow that idempotently adds issues and pull requests to
+  the configured Project and maps issue/PR events to the agreed status values.
+- Added the `status:ready` label to mark issues whose requirements are ready to
+  start, plus a manual workflow run that validates Project access and status
+  configuration.
+- Uses the `PROJECT_TOKEN` Actions secret (classic PAT `project` and `read:org`
+  scopes) and repository variables for the board, field, and status options.
+
+## [1.0.0] — 2026-12-19
+
+**Tag and release:** [v1.0](https://github.com/LucaPrevi0o/battleships/releases/tag/v1.0)
+at [`59a9af3`](https://github.com/LucaPrevi0o/battleships/commit/59a9af3).
 
 ### Authoritative multiplayer game flow — 2026-12-19
 

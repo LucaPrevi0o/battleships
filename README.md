@@ -11,9 +11,14 @@ process coordinates the terminal UI and socket child processes.
 
 ## Build and test
 
+The project requires a C11 compiler and `make`. To generate API documentation
+locally, install Doxygen and run `make docs`; the HTML site is written to
+`build/docs/html/`.
+
 ```sh
 make
 make test
+make docs
 ```
 
 Start the host and then connect the second player:
@@ -54,13 +59,12 @@ have also been validated end to end.
 
 ## Preview the board printer
 
-The sample files contain 10x10 player and enemy-field states:
+`table.sh` accepts tab-separated values from standard input in single-table
+mode. For example:
 
 ```sh
-./table.sh 1 1 10 10 \
-  --player player-sample.tsv \
-  --enemy enemy-sample.tsv \
-  --row-labels --col-labels
+printf 'S\t\tX\n\t#\to\n' |
+  ./table.sh 2 1 2 3 --input - --row-labels --col-labels
 ```
 
 The printer accepts blank cells, `S` for an intact player ship, `X` for a hit,
@@ -69,9 +73,36 @@ The printer accepts blank cells, `S` for an intact player ship, `X` for a hit,
 `--cursor player:B4` or `--cursor enemy:B4`. Colors and blinking are enabled
 automatically for terminal output when `~/.bash_commands` is available.
 
+## Documentation and contribution
+
+- The [API documentation site](https://lucaprevi0o.github.io/battleships/) is
+  configured for GitHub Actions deployment from `master`. Run `make docs`
+  locally to regenerate it.
+- Contributor guides are maintained in the
+  [GitHub Wiki](https://github.com/LucaPrevi0o/battleships/wiki). Wiki sync runs
+  on `master` pushes and manual workflow dispatch; repository administrators
+  must configure a `WIKI_TOKEN` Actions secret with write access to the Wiki.
+- CI runs `make clean all test` on branch pushes and pull requests targeting
+  `master`.
+- Issue and pull-request templates are available in GitHub. To create or update
+  the repository's standard labels, authenticate with `gh` and run
+  `./scripts/sync-labels.sh` from the repository root.
+- The Projects workflow adds issues and pull requests to the configured board
+  and updates their status: new issues go to Backlog, applying the
+`status:ready` label moves an issue to Ready, assignment moves work to In
+Progress, review-ready pull requests go to In review, and closed issues or
+pull requests go to Done. Draft pull requests are In Progress.
+- Configure the repository Actions secret `PROJECT_TOKEN` with a classic
+  personal access token that has the `project` and `read:org` scopes. Set the
+  repository variables `PROJECT_OWNER`, `PROJECT_NUMBER`, and
+  `PROJECT_STATUS_FIELD`, plus `PROJECT_STATUS_BACKLOG`, `PROJECT_STATUS_READY`,
+  `PROJECT_STATUS_IN_PROGRESS`, `PROJECT_STATUS_IN_REVIEW`, and
+  `PROJECT_STATUS_DONE` to match the board. Manually dispatch the Projects
+  workflow to validate the token, field, and status options.
+
 ## Game rules
 
 The model uses a 10x10 board and ships of lengths 5, 4, 3, 3, 2, 2, and 2.
 Ships cannot overlap or touch, including diagonally. See
 [`AGENTS.md`](./AGENTS.md) for the development plan, process architecture,
-controls, and remaining implementation steps.
+controls, and implementation history.

@@ -5,6 +5,7 @@
 /network_tests
 /game_protocol_tests
 /session_tests
+/build/
 *.o
 *.d
 /core

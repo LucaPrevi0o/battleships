@@ -1,0 +1,56 @@
+name: Wiki
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Synchronize contributor guides
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Require Wiki write token
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          if [[ -z "$WIKI_TOKEN" ]]; then
+            echo "::error::Configure the WIKI_TOKEN Actions secret with write access to the repository Wiki."
+            exit 1
+          fi
+      - name: Publish Markdown guides
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+          WIKI_URL: https://github.com/LucaPrevi0o/battleships.wiki.git
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 --wrap=0)
+          wiki_dir="$RUNNER_TEMP/battleships-wiki"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            clone --depth=1 "$WIKI_URL" "$wiki_dir"
+          cp docs/wiki/*.md "$wiki_dir/"
+          git -C "$wiki_dir" config user.name "github-actions[bot]"
+          git -C "$wiki_dir" config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$wiki_dir" add -- Home.md Contributing.md _Sidebar.md
+          if git -C "$wiki_dir" diff --cached --quiet; then
+            echo "Wiki is already up to date."
+            exit 0
+          fi
+          git -C "$wiki_dir" commit -m "docs: sync repository Wiki"
+          git -C "$wiki_dir" -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            push origin HEAD
