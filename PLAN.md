@@ -78,12 +78,12 @@ Keep automation understandable, least-privileged, and usable from the existing
 
 - [x] Contribution templates and label synchronization.
 - [x] Continuous integration workflow; local and GitHub Actions tests pass.
-- [ ] Documentation generation and publishing; Doxygen, Pages, and Wiki sync
-  are configured, and the `WIKI_TOKEN` secret is present. First publication
-  awaits a `master` push.
+- [ ] Documentation generation and publishing; the initial master run exposed
+  a missing Graphviz dependency for Pages and insufficient Wiki write access
+  for `WIKI_TOKEN`.
 - [ ] GitHub Projects automation; the workflow, token, and board configuration
   pass read-only validation. Live issue/PR event tests are still pending.
-- [ ] Final verification, handoff, and squash-merge to `master`.
+- [ ] Final publication, live event verification, and handoff.
 
 ### Implementation versioning
 

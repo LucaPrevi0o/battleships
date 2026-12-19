@@ -12,8 +12,8 @@ process coordinates the terminal UI and socket child processes.
 ## Build and test
 
 The project requires a C11 compiler and `make`. To generate API documentation
-locally, install Doxygen and run `make docs`; the HTML site is written to
-`build/docs/html/`.
+locally, install Doxygen and Graphviz and run `make docs`; the HTML site is
+written to `build/docs/html/`.
 
 ```sh
 make
@@ -99,6 +99,10 @@ pull requests go to Done. Draft pull requests are In Progress.
   `PROJECT_STATUS_IN_PROGRESS`, `PROJECT_STATUS_IN_REVIEW`, and
   `PROJECT_STATUS_DONE` to match the board. Manually dispatch the Projects
   workflow to validate the token, field, and status options.
+- GitHub blocks `pull_request_target` by default in public repositories. This
+  repository allows it only for `.github/workflows/projects.yml` through a
+  repository Actions event policy. Keep that exception scoped to this workflow:
+  it must use trusted repository code and must never check out or execute PR code.
 
 ## Game rules
 

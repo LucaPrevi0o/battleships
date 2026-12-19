@@ -6,6 +6,15 @@ fail() {
     exit 1
 }
 
+normalize_item_list() {
+    jq -ce '
+        if type == "array" then .
+        elif (.items | type) == "array" then .items
+        else error("no item array found")
+        end
+    '
+}
+
 require_value() {
     local name=$1
     [[ -n ${!name:-} ]] || fail "Repository Actions variable $name is not configured."
@@ -183,8 +192,9 @@ if ! items_json=$(gh project item-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER
     --limit 1000 --format json); then
     fail "Unable to list items in Project $PROJECT_NUMBER."
 fi
-jq -e 'type == "array"' <<<"$items_json" >/dev/null ||
+if ! items_json=$(normalize_item_list <<<"$items_json"); then
     fail "GitHub CLI returned an invalid project item list."
+fi
 item_id=$(jq -r --arg url "$item_url" \
     '[.[] | select((.content.url // .url // "") == $url) | .id] | .[0] // empty' \
     <<<"$items_json")
@@ -195,6 +205,9 @@ if [[ -z $item_id ]]; then
     if ! items_json=$(gh project item-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" \
         --limit 1000 --format json); then
         fail "The item was added, but the project item list could not be refreshed."
+    fi
+    if ! items_json=$(normalize_item_list <<<"$items_json"); then
+        fail "The item was added, but the project item list was invalid."
     fi
     item_id=$(jq -r --arg url "$item_url" \
         '[.[] | select((.content.url // .url // "") == $url) | .id] | .[0] // empty' \
